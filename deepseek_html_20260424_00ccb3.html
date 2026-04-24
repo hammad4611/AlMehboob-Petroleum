@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Al Mehboob Petroleum | Kalabagh, Mianwali</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    .navbar {
+      background: #0f172a;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo h1 span {
+      color: #fbbf24;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #fbbf24;
+    }
+    /* hero section */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+      padding: 4rem 0 5rem 0;
+      text-align: center;
+      border-bottom: 5px solid #f59e0b;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero .tagline {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto 1.8rem;
+    }
+    .hero-location {
+      background: rgba(255,255,255,0.12);
+      display: inline-block;
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .hero-location i {
+      margin-right: 8px;
+      color: #fbbf24;
+    }
+    .cta-btn {
+      margin-top: 2rem;
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .cta-btn:hover {
+      background: #eab308;
+      transform: translateY(-3px);
+    }
+
+    /* services sec */
+    .services {
+      padding: 4rem 0;
+      background: white;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      color: #0f172a;
+    }
+    .section-title span {
+      color: #f59e0b;
+      border-bottom: 3px solid #f59e0b;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: #f8fafc;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #e9eef3;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+      border-color: #fde68a;
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: #f59e0b;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      color: #334155;
+    }
+
+    /* fuel pricing */
+    .pricing {
+      background: #f1f5f9;
+      padding: 4rem 0;
+    }
+    .price-table {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+    .price-item:last-child {
+      border-bottom: none;
+    }
+    .fuel-name {
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .fuel-name i {
+      font-size: 1.6rem;
+      color: #f59e0b;
+      width: 32px;
+    }
+    .price-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #fef9e3;
+      padding: 5px 16px;
+      border-radius: 40px;
+    }
+    .note {
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #475569;
+      font-size: 0.85rem;
+    }
+
+    /* about + location */
+    .info-section {
+      padding: 4rem 0;
+      background: white;
+    }
+    .two-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .info-card {
+      background: #fefce8;
+      border-radius: 32px;
+      padding: 2rem;
+      flex: 1;
+      min-width: 260px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+      border: 1px solid #fde68a;
+    }
+    .info-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f172a;
+    }
+    .info-card p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #2d3a4b;
+    }
+    .map-placeholder {
+      background: #e2e8f0;
+      border-radius: 24px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .map-placeholder i {
+      font-size: 3rem;
+      color: #f59e0b;
+      margin-bottom: 8px;
+    }
+    .address-detail {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* gallery / amenities */
+    .amenities {
+      background: #f8fafc;
+      padding: 4rem 0;
+    }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .amenity-item {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem 0.5rem;
+      transition: 0.2s;
+      border: 1px solid #eef2f6;
+    }
+    .amenity-item i {
+      font-size: 2.2rem;
+      color: #f59e0b;
+      margin-bottom: 0.6rem;
+    }
+    .amenity-item span {
+      font-weight: 600;
+      display: block;
+    }
+
+    /* footer */
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .footer a {
+      color: #fbbf24;
+      text-decoration: none;
+    }
+    .social-icons {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .social-icons a {
+      color: #cbd5e1;
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #f59e0b;
+    }
+
+    @media (max-width: 780px) {
+      .nav-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      .price-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .price-value {
+        align-self: flex-start;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    button, .cta-btn {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <h1>AL MEHBOOB <span>PETROLEUM</span></h1>
+        <p>Quality Fuel · Honest Measures</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Fuel Prices</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Home) -->
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <h2>Welcome to Al Mehboob Petroleum</h2>
+        <div class="tagline">Your trusted fuel partner in Kalabagh — premium petrol, diesel & unmatched service.</div>
+        <div class="hero-location">
+          <i class="fas fa-map-marker-alt"></i> Kot Chandna Road, Kalabagh, Mianwali, Punjab, Pakistan
+        </div>
+        <a href="#pricing" class="cta-btn"><i class="fas fa-gas-pump"></i> Check Latest Prices</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container services">
+      <div class="section-title"><span>What We Offer</span></div>
+      <div class="cards-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+          <h3>Premium Petrol & Diesel</h3>
+          <p>High-performance fuel that keeps your engine clean and efficient.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-car"></i></div>
+          <h3>Fast Refueling</h3>
+          <p>Multiple nozzles, minimal waiting time — back on road in minutes.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <h3>Air & Water Check</h3>
+          <p>Free air pressure, water top-up, and basic vehicle assistance.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-store"></i></div>
+          <h3>Convenience Store</h3>
+          <p>Snacks, engine oil, and essential travel items available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fuel Pricing Section -->
+  <section id="pricing">
+    <div class="pricing">
+      <div class="container">
+        <div class="section-title"><span>Current Fuel Rates</span></div>
+        <div class="price-table">
+          <div class="price-item">
+            <div class="fuel-name"><i class="fas fa-gas-pump"></i> Petrol (Super)</div>
+            <div class="price-value">PKR 268.50 / Ltr</div>
+          </div>
+          <div class="price-item">
+            <div class="fuel-name"><i class="fas fa-truck"></i> High Speed Diesel (HSD)</div>
+            <div class="price-value">PKR 276.30 / Ltr</div>
+          </div>
+          <div class="price-item">
+            <div class="fuel-name"><i class="fas fa-bolt"></i> Euro-5 Petrol</div>
+            <div class="price-value">PKR 272.90 / Ltr</div>
+          </div>
+        </div>
+        <div class="note"><i class="fas fa-info-circle"></i> Prices are subject to government revisions. Updated weekly at Al Mehboob Petroleum.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Location Combined -->
+  <section id="location">
+    <div class="container info-section">
+      <div class="two-columns">
+        <div class="info-card">
+          <h3><i class="fas fa-flag-checkered"></i> About Us</h3>
+          <p><strong>Al Mehboob Petroleum</strong> has been serving the people of Kalabagh and surrounding areas with uncompromised quality and transparent business for over a decade. Located on the main Kot Chandna Road, we are a landmark for daily commuters, long-haul truckers, and local families.</p>
+          <p>⚡ <strong>Why choose us?</strong> Clean fuel, fair digital meters, 24/7 availability, and a courteous team dedicated to your journey's smoothness.</p>
+          <p><i class="fas fa-check-circle" style="color:#f59e0b;"></i> Authorized & licensed · Huge forecourt · Well-lit at night</p>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-map-pin"></i> Get Directions</h3>
+          <p class="address-detail"><i class="fas fa-road"></i> Kot Chandna Road, near Main Bypass, Kalabagh, Tehsil Kalabagh, District Mianwali, Punjab - Pakistan</p>
+          <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <p><strong>📍 Landmark:</strong> Opposite MCB Bank, Kot Chandna Road, Kalabagh</p>
+            <p style="font-size:0.85rem;"></i> Open 24/7 · Always ready to serve you</p>
+            <a href="https://maps.app.goo.gl/6nQdb1FwCAoupa22A" target="_blank" style="color:#f59e0b; font-weight:600;">View on Google Maps <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities / Additional highlights -->
+  <section class="amenities">
+    <div class="container">
+      <div class="section-title"><span>Facilities at a Glance</span></div>
+      <div class="amenities-grid">
+        <div class="amenity-item"><i class="fas fa-credit-card"></i><span>Card Payment</span></div>
+        <div class="amenity-item"><i class="fas fa-wifi"></i><span>Free WiFi Lounge</span></div>
+        <div class="amenity-item"><i class="fas fa-mosque"></i><span>Prayer Area</span></div>
+        <div class="amenity-item"><i class="fas fa-restroom"></i><span>Clean Washrooms</span></div>
+        <div class="amenity-item"><i class="fas fa-tint"></i><span>Cold Drinking Water</span></div>
+        <div class="amenity-item"><i class="fas fa-tools"></i><span>Minor Repair Help</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container" style="padding: 2rem 0 4rem 0;">
+      <div class="section-title"><span>Contact Us</span></div>
+      <div style="max-width: 800px; margin: 0 auto; background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 12px 20px rgba(0,0,0,0.05);">
+        <div style="display: flex; flex-wrap: wrap; gap: 1.8rem; justify-content: space-between;">
+          <div>
+            <p><i class="fas fa-phone-alt" style="color:#f59e0b; width: 30px;"></i> <strong>Support / Office:</strong> <a href="tel:+923063477786" style="color:#1e293b; text-decoration:none;">+92 306 3477786</a></p>
+            <p><i class="fas fa-mobile-alt" style="color:#f59e0b;"></i> <strong>Emergency / 24H:</strong> <a href="tel:+923009876543" style="color:#1e293b; text-decoration:none;">+92 306 3477786</a></p>
+            <p><i class="fas fa-envelope" style="color:#f59e0b;"></i> <strong>Email:</strong> info@almehboobpetrol.com</p>
+            <p><i class="fab fa-whatsapp" style="color:#25D366;"></i> <strong>WhatsApp:</strong> +92 306 3477786</p>
+          </div>
+          <div>
+            <p><i class="fas fa-clock"></i> <strong>Open Hours:</strong> 24 hours, 7 days a week</p>
+            <p><i class="fas fa-user-tie"></i> <strong>Manager:</strong> Malik Zahir Shah</p>
+            <p><i class="fas fa-hands-helping"></i> <strong>Complaint/Suggestion:</strong> manager@almehboobpetrol.com</p>
+          </div>
+        </div>
+        <hr style="margin: 1.5rem 0; border-color: #eef2f6;">
+        <div style="text-align: center;">
+          <p><i class="fas fa-star-of-life"></i> "Drive in with confidence, leave with a smile."</p>
+          <div style="margin-top: 1rem;">
+            <a href="#" style="background:#0f172a; color:white; padding: 10px 20px; border-radius: 40px; text-decoration:none; font-weight:500; display:inline-block;"><i class="fas fa-directions"></i> Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with social -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Al Mehboob Petroleum – Kot Chandna Road, Kalabagh, Mianwali. All rights reserved.</p>
+      <p><i class="fas fa-gas-pump"></i> Quality fuel · Transparent business · Serving the community</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.75rem;">📍 Al Mehboob Petroleum — Your pitstop on Kot Chandna Road, Kalabagh, near main city center, Mianwali district.</p>
+    </div>
+  </footer>
+
+  <!-- optional smooth scroll behavior (native) -->
+  <script>
+    (function() {
+      // Add smooth scroll for all anchor links
+      const links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#" || href === "") return;
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+            // optional update url hash without jumping
+            history.pushState(null, null, href);
+          }
+        });
+      });
+      // tiny price update alert to show dynamic interaction? just for fun : show current date
+      const priceNote = document.querySelector('.note');
+      if(priceNote) {
+        const today = new Date();
+        const formatted = today.toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' });
+        priceNote.innerHTML = `<i class="fas fa-info-circle"></i> Prices are subject to government revisions. Last update: ${formatted} at Al Mehboob Petroleum.`;
+      }
+    })();
+  </script>
+</body>
+</html>
